@@ -32,10 +32,8 @@ COO, asset owner และ project sponsor: a visitor who wants to see what the 
 ## Live URL and deploy state
 
 - Live: https://solo-agency-industrial-infrastructu.vercel.app (HTTP 200 on 2026-10-23).
-- The Vercel project `solo-agency-industrial-infrastructure` has no Git link, so a push to `main` does not deploy. The last production deploy
-  is the CVE patch (2026-10-23 11:57, commit 15b831a), made by Vercel CLI under the owner's one-off exception. Later `main` commits (tests,
-  Sentry, CI, docs, the trailing-slash canonical fix) stay undeployed until the owner connects Vercel Git to
-  `bookchaowalit-agency/agency-industrial-infrastructure-web` (owner action D9).
+- The Vercel project `solo-agency-industrial-infrastructure` is Git-linked to `bookchaowalit-agency/agency-industrial-infrastructure-web`, production branch `main`, so a push to `main` starts a production deploy (production updates once the build succeeds)
+  (verified 2026-11-28 via the Vercel API); production was at `main` HEAD c406e69 (Git-sourced deploy) on that date. CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `agency-industrial-infrastructure-web`, org `personal-yu0`);
   it takes effect with the next deploy.
 
