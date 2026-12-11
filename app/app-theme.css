@@ -1,0 +1,24 @@
+/*
+ * Industrial & Infrastructure visual world (steel / graphite / safety orange), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #e7e3d8;
+  --color-surface: #d5d1c5;
+  --color-fg: #202724;
+  --color-fg-muted: #525a55;
+  --color-accent: #bb542d;
+  --color-accent-fg: #f1eee4;
+  --color-border: #a9ada1;
+  --color-focus: #202724; /* the focus ring is --ink: ux-floor.css falls back to it */
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+  /* Accent as text (the field-manual stamp) >= 4.5:1 on --bg and --panel; --accent itself is 3.71:1 on --bg. */
+  --accent-text: #904123;
+}
