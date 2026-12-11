@@ -16,7 +16,7 @@ COO, asset owner และ project sponsor: a visitor who wants to see what the 
 ## What works today
 
 1. `/` shows the promise, the problem, the offer and its scope (Engineering, Robotics integration, Manufacturing, Logistics, Built infrastructure) and a plain readiness
-   note ("เตรียมไว้ใน portfolio").
+   note ("กำลังเตรียมเปิดให้บริการ").
 2. `/services/asset-project-discovery/` lists the workflow (4 steps), deliverables (4),
    evidence boundary (3) and readiness gate, with Service and BreadcrumbList JSON-LD.
 3. Builds are noindex with `Disallow: /` unless `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true` are
