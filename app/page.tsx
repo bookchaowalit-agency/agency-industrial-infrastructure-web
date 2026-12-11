@@ -8,15 +8,13 @@ import { site } from '@/lib/site';
 import { serviceFlow } from '@/lib/service-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
+import { SiteMark } from '@/components/site-mark';
+import { FieldSchematic } from '@/components/field-schematic';
 
 // Page structure: field manual pages. Every section is a chapter with its big number in the left margin; the
 // buyer / offer / status signals become a REV table, scope is a tick-box checklist and readiness is the sign-off.
 
 const pad = (value: number) => String(value).padStart(2, '0');
-
-function Artifact() {
-  return <div className="artifact artifact-fieldmanual" aria-hidden="true"><div className="fieldmanual-stamp">FIELD<br />CHECK</div><div className="fieldmanual-route"><i /><i /><i /><i /></div><strong>ASSET / RISK / ACCEPTANCE</strong><small>HANDOFF MAP — REV A</small></div>;
-}
 
 function Chapter({ no, id, labelledBy, className, children }: Readonly<{ no: number; id?: string; labelledBy: string; className?: string; children: ReactNode }>) {
   return (
@@ -42,11 +40,11 @@ export default function HomePage() {
     <div className={`site-shell archetype-${site.design.archetype} manual-page`} data-site={site.slug}>
       <header className="site-header manual-header">
         <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">{pad(site.number)}</span>
+          <SiteMark />
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
         <span className="manual-edition" aria-hidden="true">FIELD MANUAL · REV A</span>
-        <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
+        <nav aria-label="เมนูหลัก" className="manual-nav"><a href="#offer"><span aria-hidden="true">§2</span>ขอบเขต</a><a href="#readiness"><span aria-hidden="true">§4</span>ความพร้อม</a><Link href={servicePath}><span aria-hidden="true">§S</span>บริการ</Link></nav>
       </header>
 
       <main id="main-content" className="site-main manual-main">
@@ -64,7 +62,7 @@ export default function HomePage() {
               <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
             </div>
             <figure className="manual-plate">
-              <Artifact />
+              <FieldSchematic />
               <figcaption className="artifact-caption" lang="en">{site.design.artifactCaption}</figcaption>
             </figure>
           </div>
@@ -76,7 +74,7 @@ export default function HomePage() {
         </Chapter>
 
         <Chapter no={1} labelledBy="problem-title">
-          <h2 id="problem-title">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+          <h2 id="problem-title" className="manual-caution"><span className="manual-caution-flag" aria-hidden="true">!</span>โจทย์ที่ต้องทำให้เห็นชัด</h2>
           <p className="manual-lead"><LangText text={site.problem} /></p>
         </Chapter>
 
@@ -104,7 +102,7 @@ export default function HomePage() {
           <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
         </Chapter>
 
-        <footer className="site-footer manual-footer"><span>SE / {site.name} · REV A</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer manual-footer"><span className="manual-footer-plate"><SiteMark className="site-mark-sm" />SE / {site.name} · REV A</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );
