@@ -18,18 +18,6 @@
 - **CH. 04** readiness เป็นใบ sign-off: หัวข้อ, ข้อความไม่มีแบบฟอร์ม, การ์ด readiness กรอบดำเงาส้ม พร้อมลิงก์ portfolio
 - จอแคบ: เลขบทย้ายมาเป็นแถบเหนือเนื้อหา, checklist เหลือคอลัมน์เดียว; CSS อยู่ใต้ `.manual-page` ใน `app/globals.css` หน้า service ไม่เปลี่ยน
 
-
-## Identity (round 2, 2026-12-11)
-
-Own mark, header, nav, button, heading style and hero drawing, so the site no longer shares the agency number box, nav, button and the repeated heading style.
-
-- **Mark**: hex-nut field-check stamp (tick in a rust ring on a graphite nut), `components/site-mark.tsx`; also on the service pages and in the footer.
-- **Header / footer**: graphite steel nameplate across the full width with a rust/graphite hazard-stripe edge; the footer is the same plate with the hazard edge on top.
-- **Nav**: stencil plates (2px light border, `§2 / §4 / §S` index), invert on hover. **Button**: graphite plate with a 10px rust bolt edge and a hard rust offset shadow, mono label.
-- **Headings**: each chapter h2 has a short rust stencil bar under it; the problem heading is a caution placard (thick frame, hazard-stripe flag with `!`, offset shadow).
-- **Hero artifact**: `components/field-schematic.tsx`, a P&ID-style hand-off sheet: vessel (ASSET) → pump → valve (RISK) → flanged hand-off (ACCEPTANCE), instrument bubbles, a gauge, hang tags A–C matching the REV table and the FIELD CHECK stamp. Decorative, `aria-hidden`.
-- Stays beige / graphite / safety rust; the real-estate site moved away from it instead (white paper, moss, sans).
-
 ## Signature artifact
 
 Discovery starts with the handoff between asset, team and acceptance.

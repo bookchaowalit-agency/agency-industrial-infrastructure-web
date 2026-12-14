@@ -232,7 +232,11 @@ a { color: inherit; }
 .flow-section { display: flex; flex-direction: column; gap: 18px; padding: clamp(76px, 10vw, 144px) 0; border-bottom: 1px solid var(--line); }
 .flow-section h2 { max-width: 620px; margin: 0; font-family: var(--display); font-size: clamp(37px, 5vw, 74px); font-weight: 600; letter-spacing: 0; line-height: .98; overflow-wrap: anywhere; }
 .site-shell .fd { --fd-ink: var(--ink); --fd-mute: var(--muted); --fd-line: var(--line); --fd-acc: var(--accent); --fd-box: var(--bg); }
-@media (min-width: 601px) { .site-shell .flow-section .fd-fig { height: 200px; } }
+/* Size by the diagram's own width, not the viewport: it stacks vertically below 600px of width (narrowAt), which
+   happens at tablet widths too once the chapter margin column takes its share. */
+.site-shell .flow-section .fd { container-type: inline-size; }
+@container (min-width: 600px) { .site-shell .flow-section .fd-fig { height: 200px; } }
+@container (max-width: 599.98px) { .site-shell .flow-section .fd-fig { height: 520px; } }
 @media (max-width: 650px) {
   .flow-section { padding: 67px 0; }
   .flow-section h2 { font-size: clamp(37px, 12vw, 62px); }
@@ -303,83 +307,4 @@ a { color: inherit; }
   .manual-rev thead th:nth-child(2) { width: 34%; }
   .manual-rev tbody td:last-child { font-size: 15px; }
   .manual-plate { box-shadow: 5px 5px 0 var(--ink); }
-}
-
-/* Identity round 2 (2026-12-11): its own mark, header, nav, button, headings and hero schematic, so it no longer
-   shares the agency number box, nav and heading style, and reads apart from the real-estate plan sheet.
-   Steel nameplate header with a hazard edge, stencil-plate nav, a graphite plate button with a rust bolt edge,
-   the problem heading as a caution placard and a P&ID-style hand-off schematic. */
-.site-mark { display: inline-flex; flex: none; }
-.site-mark svg { display: block; width: 46px; height: 46px; }
-.site-mark-sm svg { width: 26px; height: 26px; }
-.mk-nut { fill: var(--inverse); stroke: var(--inverse-ink); stroke-width: 1.5; }
-.mk-ring { fill: none; stroke: var(--accent); stroke-width: 3; }
-.mk-tick { fill: none; stroke: var(--inverse-ink); stroke-width: 4; stroke-linecap: square; }
-
-.manual-page { --hazard: repeating-linear-gradient(-45deg, var(--accent) 0 10px, var(--inverse) 10px 20px); }
-.manual-page .manual-header { position: relative; width: 100%; max-width: none; padding-top: 14px; padding-bottom: 24px; color: var(--inverse-ink); background: var(--inverse); border-bottom: 0; --focus: var(--inverse-ink); }
-.manual-page .manual-header::after { position: absolute; right: 0; bottom: 0; left: 0; height: 10px; background: var(--hazard); content: ''; }
-.manual-page .manual-header .brand strong { font-family: var(--mono); font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
-.manual-page .manual-header .brand small { color: color-mix(in srgb, var(--inverse-ink) 80%, var(--inverse)); }
-.manual-page .manual-edition { border: 2px solid var(--inverse-ink); }
-.manual-page .manual-nav { gap: 6px; }
-.manual-page .manual-nav a { gap: 8px; padding: 0 14px; color: var(--inverse-ink); border: 2px solid color-mix(in srgb, var(--inverse-ink) 55%, var(--inverse)); font-weight: 700; text-decoration: none; }
-.manual-page .manual-nav a span { color: color-mix(in srgb, var(--inverse-ink) 75%, var(--inverse)); font-family: var(--mono); font-size: 12px; }
-.manual-page .manual-nav a:hover { color: var(--inverse); background: var(--inverse-ink); border-color: var(--inverse-ink); }
-.manual-page .manual-nav a:hover span { color: var(--inverse); }
-
-/* Button: graphite plate, rust bolt edge, hard offset shadow. */
-.manual-page .primary-link { gap: 14px; min-height: 50px; padding: 0 20px 0 18px; color: var(--inverse-ink); background: var(--inverse); border: 0; border-left: 10px solid var(--accent); box-shadow: 5px 5px 0 var(--accent-text); font-family: var(--mono); font-size: 15px; text-decoration: none; }
-.manual-page .primary-link:hover { color: var(--inverse-ink); background: var(--accent-text); }
-.manual-page .pseo-home-link { margin-top: 20px; }
-.manual-page .readiness-note .readiness-link { padding: 0 14px; border: 2px solid var(--inverse-ink); text-decoration: none; }
-.manual-page .readiness-note .readiness-link:hover { color: var(--inverse); background: var(--inverse-ink); }
-
-/* Section headings: a stencil bar under each; the problem heading becomes a caution placard. */
-.manual-page .manual-chapter h2::after { display: block; width: 72px; height: 8px; margin-top: 12px; background: var(--accent); content: ''; }
-.manual-page .manual-chapter h2.manual-caution { position: relative; display: inline-flex; align-items: center; gap: 18px; padding: 10px 22px 10px 0; border: 3px solid var(--ink); background: var(--bg); box-shadow: 6px 6px 0 var(--ink); }
-.manual-page .manual-chapter h2.manual-caution::after { display: none; }
-.manual-caution-flag { display: inline-grid; flex: none; place-items: center; align-self: stretch; min-width: 58px; margin: -10px 0; color: var(--ink); background: var(--hazard); font-family: var(--mono); font-size: 0; }
-.manual-caution-flag::before { display: grid; place-items: center; width: 34px; height: 34px; color: var(--ink); background: var(--bg); border: 3px solid var(--ink); font-size: 22px; font-weight: 700; content: '!'; }
-
-/* Hero schematic. */
-.manual-page .manual-plate .fs-art { min-height: 0; padding: 10px; }
-.fs-art svg { display: block; width: 100%; height: auto; }
-.fs-art text { font-family: var(--mono); }
-.fs-ink { fill: none; stroke: var(--ink); stroke-width: 2; }
-.fs-panel { fill: var(--panel); }
-.fs-thin { fill: none; stroke: var(--muted); stroke-width: 1.2; }
-.fs-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
-.fs-hatch-line { stroke: var(--line); stroke-width: 2; }
-.fs-pipe { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: miter; }
-.fs-arrow { fill: var(--accent); }
-.fs-fill-ink { fill: var(--ink); }
-.fs-fill-accent { fill: var(--accent); }
-.fs-flange { stroke: var(--ink); stroke-width: 4; }
-.fs-needle { stroke: var(--accent-text); stroke-width: 2.5; stroke-linecap: round; }
-.fs-check { fill: none; stroke: var(--accent-text); stroke-width: 4; }
-.fs-label { fill: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
-.fs-tag { fill: var(--ink); font-size: 10px; font-weight: 700; }
-.fs-tagcard rect { fill: var(--bg); stroke: var(--accent-text); stroke-width: 1.5; }
-.fs-tagcard text { fill: var(--accent-text); font-size: 12px; font-weight: 700; }
-.fs-stamp { fill: none; stroke: var(--accent-text); stroke-width: 2.5; }
-.fs-stamp-thin { stroke-width: 1; }
-.fs-stamp-text { fill: var(--accent-text); font-size: 15px; font-weight: 700; letter-spacing: .14em; }
-.fs-foot { fill: var(--muted); font-size: 11px; letter-spacing: .04em; }
-
-/* Footer: the steel plate again, hazard edge on top. */
-.manual-page .manual-footer { position: relative; align-items: center; margin: 0 calc(clamp(18px, 5vw, 76px) * -1); padding: 26px clamp(18px, 5vw, 76px) 22px; color: var(--inverse-ink); background: var(--inverse); --focus: var(--inverse-ink); }
-.manual-page .manual-footer::before { position: absolute; top: 0; right: 0; left: 0; height: 8px; background: var(--hazard); content: ''; }
-.manual-footer-plate { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
-.manual-page .manual-footer .site-links a { color: var(--inverse-ink); }
-.manual-page .manual-main { padding-bottom: 0; }
-.pseo-header .site-mark svg { width: 40px; height: 40px; }
-@media (min-width: 1001px) { .manual-page .manual-cover-grid { grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); } }
-
-@media (max-width: 650px) {
-  .manual-page .manual-nav { gap: 6px; margin-left: 0; }
-  .manual-page .manual-nav a { padding: 0 10px; }
-  .manual-page .manual-chapter h2.manual-caution { gap: 12px; padding-right: 14px; box-shadow: 4px 4px 0 var(--ink); }
-  .manual-caution-flag { min-width: 44px; }
-  .manual-page .primary-link { font-size: 14px; }
 }
