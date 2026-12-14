@@ -12,7 +12,7 @@
 
 หน้าแรกเป็น **field manual** (ไม่ใช่โครงหน้าเดียวกับอีก 11 vertical): ทุกส่วนเป็นบท (chapter) ที่มีเลขบทใหญ่ `CH. 00–04` ในคอลัมน์ขอบซ้าย คั่นด้วยเส้นขอบหน้า
 
-- **Header**: brand, ป้าย `FIELD MANUAL · REV A`, nav; เส้นคู่ใต้ header เหมือนหัวกระดาษ
+- **Header**: brand, nav; เส้นคู่ใต้ header เหมือนหัวกระดาษ
 - **CH. 00** (หน้าปก): promise (h1), thesis, CTA, ลิงก์ service page และ artifact เป็นแผ่น plate มีเงาแข็ง; ใต้ปกเป็น **REV table** (`<table>` REV A/B/C: สำหรับใคร / เริ่มจาก / สถานะ)
 - **CH. 01** โจทย์ (problem) · **CH. 02** offer + offerDetail, scope เป็น **checklist มีช่องติ๊ก** `2.1.1–2.1.5`, asset (2.2) และ fit (2.3) เป็นกล่อง note แถบสีส้มเตือน · **CH. 03** ขั้นตอนทำงาน (FlowDiagram)
 - **CH. 04** readiness เป็นใบ sign-off: หัวข้อ, ข้อความไม่มีแบบฟอร์ม, การ์ด readiness กรอบดำเงาส้ม พร้อมลิงก์ portfolio

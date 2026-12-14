@@ -45,7 +45,6 @@ export default function HomePage() {
           <span className="brand-mark" aria-hidden="true">{pad(site.number)}</span>
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
-        <span className="manual-edition" aria-hidden="true">FIELD MANUAL · REV A</span>
         <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
       </header>
 
@@ -70,7 +69,6 @@ export default function HomePage() {
           </div>
 
           <table className="manual-rev" aria-label="ขอบเขตของ vertical">
-            <thead lang="en"><tr><th scope="col">REV</th><th scope="col">FIELD</th><th scope="col">ENTRY</th></tr></thead>
             <tbody>{rev.map((row) => <tr key={row.code}><td>{row.code}</td><th scope="row">{row.label}</th><td><LangText text={row.value} /></td></tr>)}</tbody>
           </table>
         </Chapter>
