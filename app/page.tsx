@@ -83,7 +83,7 @@ export default function HomePage() {
           <p className="manual-detail"><LangText text={site.offerDetail} /></p>
           <div className="manual-step">
             <p className="manual-step-label"><span aria-hidden="true">2.1</span> ขอบเขตตั้งต้น</p>
-            <ul className="manual-checklist">{site.scope.map((item, index) => <li key={item}><span className="manual-tick" aria-hidden="true" /><b aria-hidden="true">2.1.{index + 1}</b><LangText text={item} /></li>)}</ul>
+            <ul className="manual-checklist" role="list">{site.scope.map((item, index) => <li key={item}><span className="manual-tick" aria-hidden="true" /><b aria-hidden="true">2.1.{index + 1}</b><LangText text={item} /></li>)}</ul>
           </div>
           <div className="manual-notes">
             <div className="manual-note"><p className="manual-step-label"><span aria-hidden="true">2.2</span> สิ่งที่ต้อง build</p><p><LangText text={site.asset} /></p></div>
