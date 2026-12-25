@@ -14,8 +14,23 @@ import '@bookchaowalit/ui-flow-diagram/styles.css';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
+// Made-up rows that show what a handoff map records: the job, who receives it and how it is accepted.
+const handoffSample = [
+  { job: 'ติดตั้งสายพานลำเลียง', to: 'ทีมเดินเครื่อง', accept: 'เดินเครื่องได้ครบตามรายการทดสอบ' },
+  { job: 'ต่อระบบควบคุมกับเครื่องเดิม', to: 'ทีมซ่อมบำรุง', accept: 'มีแบบและคู่มือตรงกับหน้างาน' },
+  { job: 'ปรับจุดรับส่งสินค้า', to: 'ทีมคลังสินค้า', accept: 'ลองรับส่งจริงและบันทึกปัญหาที่ค้าง' },
+];
+
 function Artifact() {
-  return <div className="artifact artifact-fieldmanual" aria-hidden="true"><div className="fieldmanual-stamp">FIELD<br />CHECK</div><div className="fieldmanual-route"><i /><i /><i /><i /></div><strong>ASSET / RISK / ACCEPTANCE</strong><small>HANDOFF MAP — REV A</small></div>;
+  return (
+    <div className="artifact artifact-fieldmanual">
+      <div className="fieldmanual-stamp">ตัวอย่าง<br />สมมติ</div>
+      <strong>ตัวอย่างแผนส่งต่องาน</strong>
+      <ol className="handoff-rows">
+        {handoffSample.map((row) => <li key={row.job}><b>{row.job}</b><span>ผู้รับ: {row.to}</span><span>ตรวจรับ: {row.accept}</span></li>)}
+      </ol>
+    </div>
+  );
 }
 
 function Chapter({ no, id, labelledBy, className, children }: Readonly<{ no: number; id?: string; labelledBy: string; className?: string; children: ReactNode }>) {
@@ -59,22 +74,22 @@ export default function HomePage() {
                 {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
               </div>
               {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
-              {locked ? <p className="locked-note">{site.fit}</p> : null}
-              <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+              {locked ? <p className="locked-note"><LangText text={site.fit} /></p> : null}
+              <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
             </div>
             <figure className="manual-plate">
               <Artifact />
-              <figcaption className="artifact-caption" lang="en">{site.design.artifactCaption}</figcaption>
+              <figcaption className="artifact-caption"><LangText text={site.design.artifactCaption} /></figcaption>
             </figure>
           </div>
 
-          <table className="manual-rev" aria-label="ขอบเขตของ vertical">
+          <table className="manual-rev" aria-label="ข้อมูลโดยย่อ">
             <tbody>{rev.map((row) => <tr key={row.code}><td>{row.code}</td><th scope="row">{row.label}</th><td><LangText text={row.value} /></td></tr>)}</tbody>
           </table>
         </Chapter>
 
         <Chapter no={1} labelledBy="problem-title">
-          <h2 id="problem-title">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+          <h2 id="problem-title">โจทย์ของคุณ</h2>
           <p className="manual-lead"><LangText text={site.problem} /></p>
         </Chapter>
 
@@ -82,27 +97,27 @@ export default function HomePage() {
           <h2 id="offer-title"><LangText text={site.offer} /></h2>
           <p className="manual-detail"><LangText text={site.offerDetail} /></p>
           <div className="manual-step">
-            <p className="manual-step-label"><span aria-hidden="true">2.1</span> ขอบเขตตั้งต้น</p>
-            <ul className="manual-checklist" role="list">{site.scope.map((item, index) => <li key={item}><span className="manual-tick" aria-hidden="true" /><b aria-hidden="true">2.1.{index + 1}</b><LangText text={item} /></li>)}</ul>
+            <p className="manual-step-label"><span aria-hidden="true">2.1</span> เรื่องที่ครอบคลุม</p>
+            <ul className="manual-checklist" role="list">{site.scopeLabels.map((item, index) => <li key={item}><span className="manual-tick" aria-hidden="true" /><b aria-hidden="true">2.1.{index + 1}</b><LangText text={item} /></li>)}</ul>
           </div>
           <div className="manual-notes">
-            <div className="manual-note"><p className="manual-step-label"><span aria-hidden="true">2.2</span> สิ่งที่ต้อง build</p><p><LangText text={site.asset} /></p></div>
-            <div className="manual-note"><p className="manual-step-label"><span aria-hidden="true">2.3</span> fit ตอนนี้</p><p><LangText text={site.fit} /></p></div>
+            <div className="manual-note"><p className="manual-step-label"><span aria-hidden="true">2.2</span> สิ่งที่จะได้</p><p><LangText text={pseoService.deliverables.join(' · ')} /></p></div>
+            <div className="manual-note"><p className="manual-step-label"><span aria-hidden="true">2.3</span> ตอนนี้</p><p><LangText text={site.fit} /></p></div>
           </div>
         </Chapter>
 
         <Chapter no={3} id="flow" labelledBy="flow-title" className="flow-section">
-          <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+          <h2 id="flow-title">เริ่มอย่างไร</h2>
           <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
         </Chapter>
 
         <Chapter no={4} id="readiness" labelledBy="readiness-title" className="manual-signoff">
-          <h2 id="readiness-title">สถานะที่พูดได้ตรง ๆ</h2>
+          <h2 id="readiness-title">ตอนนี้เปิดรับงานหรือยัง</h2>
           <p className="manual-detail">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
           <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
         </Chapter>
 
-        <footer className="site-footer manual-footer"><span>SE / {site.name} · REV A</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer manual-footer"><span>{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );

@@ -20,7 +20,7 @@
 
 ## Signature artifact
 
-Discovery starts with the handoff between asset, team and acceptance.
+การสำรวจเริ่มจากจุดส่งต่องานระหว่างระบบ ทีม และการตรวจรับ
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
 
