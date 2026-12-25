@@ -21,30 +21,30 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "asset-project-discovery",
-  "name": "Asset and project discovery",
-  "title": "Asset & Project Discovery สำหรับงานอุตสาหกรรมและโครงสร้างพื้นฐาน",
-  "description": "ทำ integration, risk และ acceptance map ก่อนตัดสินใจลงทุนหรือเริ่มติดตั้ง",
-  "intent": "ต้องการเห็น dependency, project risk และเกณฑ์ตรวจรับของ asset หรือโครงการกายภาพก่อนลงมือ",
-  "buyer": "COO, asset owner และ project sponsor",
-  "context": "เริ่มจาก discovery และ information workflow ที่มี field owner ชัดเจน ไม่อ้างการปฏิบัติงานภาคสนามแทนผู้มีอำนาจ",
+  "name": "สำรวจทรัพย์สินและโครงการก่อนลงทุน",
+  "title": "สำรวจจุดเสี่ยงและเกณฑ์ตรวจรับ สำหรับงานอุตสาหกรรมและโครงสร้างพื้นฐาน",
+  "description": "ทำแผนที่จุดเชื่อมต่อ ความเสี่ยง และเกณฑ์ตรวจรับ ก่อนตัดสินใจลงทุนหรือเริ่มติดตั้ง",
+  "intent": "ต้องการเห็นว่าโครงการต้องพึ่งอะไร เสี่ยงตรงไหน และตรวจรับอย่างไร ก่อนลงมือ",
+  "buyer": "ผู้บริหารฝ่ายปฏิบัติการ เจ้าของทรัพย์สิน และเจ้าของโครงการ",
+  "context": "เริ่มจากการสำรวจและจัดข้อมูล โดยมีผู้รับผิดชอบหน้างานชัดเจน ไม่อ้างว่าทำงานภาคสนามแทนผู้มีอำนาจ",
   "workflow": [
-    "กำหนด asset, site และ project boundary",
-    "ทำ map ของ interface, dependency, risk และ acceptance",
-    "แยกข้อมูลที่ต้องตรวจหน้างานจากข้อมูลเพื่อการตัดสินใจ",
-    "ส่ง project discovery pack ให้ sponsor และ field partner"
+    "กำหนดขอบเขตทรัพย์สิน สถานที่ และโครงการ",
+    "ทำแผนที่จุดเชื่อมต่อ สิ่งที่ต้องพึ่ง ความเสี่ยง และเกณฑ์ตรวจรับ",
+    "แยกข้อมูลที่ต้องไปตรวจหน้างาน ออกจากข้อมูลที่ใช้ตัดสินใจ",
+    "ส่งชุดผลสำรวจให้เจ้าของโครงการและพันธมิตรภาคสนาม"
   ],
   "deliverables": [
-    "asset/project map",
-    "integration และ dependency register",
-    "risk/acceptance checklist",
-    "field handoff และ decision record"
+    "แผนที่ทรัพย์สินและโครงการ",
+    "ทะเบียนจุดเชื่อมต่อและสิ่งที่ต้องพึ่ง",
+    "รายการตรวจความเสี่ยงและการตรวจรับ",
+    "แผนส่งต่องานหน้างานและบันทึกการตัดสินใจ"
   ],
   "evidence": [
-    "ไม่อ้าง uptime, safety outcome หรือ site authorization ที่ยังไม่มี",
-    "ไม่ใช้ข้อมูลโรงงานหรือโครงสร้างพื้นฐานจริงใน public repo",
-    "งาน engineering และ field delivery ต้องมีผู้เชี่ยวชาญและผู้รับผิดชอบหน้างาน"
+    "ไม่อ้างเวลาเดินระบบ ผลด้านความปลอดภัย หรือสิทธิ์เข้าพื้นที่ที่ยังไม่มี",
+    "ไม่ใช้ข้อมูลโรงงานหรือโครงสร้างพื้นฐานจริงในพื้นที่สาธารณะ",
+    "งานวิศวกรรมและงานหน้างานต้องมีผู้เชี่ยวชาญและผู้รับผิดชอบ"
   ],
-  "readiness": "ต้องมี industrial lead, authorized site access, field reviewer และ delivery partner ก่อนเปิด inquiry",
+  "readiness": "ก่อนเปิดรับงาน ต้องมีผู้นำด้านอุตสาหกรรม สิทธิ์เข้าพื้นที่ ผู้ตรวจงานภาคสนาม และพันธมิตรผู้ส่งมอบ",
   "agencySlug": "industrial-infrastructure",
   "agencyName": "Industrial & Infrastructure",
   "agencyThaiName": "อุตสาหกรรมและโครงสร้างพื้นฐาน",

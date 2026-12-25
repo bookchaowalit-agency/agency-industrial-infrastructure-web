@@ -111,3 +111,13 @@ html { scroll-padding-top: 24px; }
 @media (forced-colors: active) {
   .primary-link, .status-badge { border-color: CanvasText; }
 }
+
+/* Field manual handoff map: sample rows (app/page.tsx). */
+.artifact-fieldmanual .fieldmanual-stamp { letter-spacing: normal; line-height: 1.5; }
+.artifact-fieldmanual strong { margin-top: 20px; letter-spacing: normal; font-size: 16px; line-height: 1.6; }
+.handoff-rows { margin: 12px 0 0; padding: 0; list-style: none; }
+.handoff-rows li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+.artifact-fieldmanual .handoff-rows b, .artifact-fieldmanual .handoff-rows span { display: block; }
+
+/* Thai copy takes no extra letter spacing. */
+.artifact-caption, .pseo-footer, .pseo-eyebrow { letter-spacing: normal; }
