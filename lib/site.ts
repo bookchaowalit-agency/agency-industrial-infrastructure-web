@@ -3,13 +3,13 @@ export const site = {
   "slug": "industrial-infrastructure",
   "name": "Industrial & Infrastructure",
   "thaiName": "อุตสาหกรรมและโครงสร้างพื้นฐาน",
-  "buyer": "COO, asset owner และ project sponsor",
-  "promise": "ทำให้ระบบกายภาพทำงานได้คุ้มค่า ปลอดภัย และตรวจรับได้",
-  "problem": "โครงการกายภาพมีความเสี่ยงจากการประสานงาน, uptime และเกณฑ์ตรวจรับที่ไม่ชัด",
-  "offer": "Asset and project discovery",
-  "offerDetail": "ทำ integration, risk และ acceptance map ก่อนตัดสินใจลงทุนหรือเริ่มติดตั้ง",
-  "fit": "หน้าเตรียมไว้สำหรับ project development และ integration ที่ต้องมีผู้รับผิดชอบภาคสนาม",
-  "cta": "ดู project discovery",
+  "buyer": "ผู้บริหารฝ่ายปฏิบัติการ เจ้าของทรัพย์สิน และผู้สนับสนุนโครงการ",
+  "promise": "รู้จุดเสี่ยงและเกณฑ์ตรวจรับของโครงการก่อนเริ่มติดตั้ง",
+  "problem": "โครงการหน้างานเสี่ยงเมื่อประสานงานไม่ตรงกัน ระบบต้องหยุด หรือเกณฑ์ตรวจรับไม่ชัด",
+  "offer": "สำรวจทรัพย์สินและโครงการก่อนลงทุน",
+  "offerDetail": "ทำแผนที่จุดเชื่อมต่อ ความเสี่ยง และเกณฑ์ตรวจรับ ก่อนตัดสินใจลงทุนหรือเริ่มติดตั้ง",
+  "fit": "เตรียมไว้สำหรับงานพัฒนาโครงการและเชื่อมระบบ ซึ่งต้องมีผู้รับผิดชอบหน้างาน",
+  "cta": "ดูว่าสำรวจอะไรบ้าง",
   "scope": [
     "Engineering",
     "Robotics integration",
@@ -17,7 +17,15 @@ export const site = {
     "Logistics",
     "Built infrastructure"
   ],
-  "asset": "Field methods · operating rights · infrastructure projects",
+  // Thai wording for the pages. `scope` above stays ASCII: the social card font has no Thai glyphs.
+  "scopeLabels": [
+    "งานวิศวกรรม",
+    "เชื่อมหุ่นยนต์เข้ากับระบบงาน",
+    "การผลิต",
+    "โลจิสติกส์",
+    "อาคารและโครงสร้างพื้นฐาน"
+  ],
+  "asset": "วิธีทำงานหน้างาน สิทธิ์ในการดำเนินงาน และโครงการโครงสร้างพื้นฐาน",
   "stage": "P3",
   "status": "target",
   "design": {
@@ -27,8 +35,8 @@ export const site = {
     "motif": "fieldmanual",
     "world": "Field manual for physical systems",
     "material": "steel / graphite / safety orange",
-    "thesis": "ทำ integration, risk และ acceptance map ก่อนระบบจริงต้องรับภาระในสนาม",
-    "artifactCaption": "Discovery starts with the handoff between asset, team and acceptance.",
+    "thesis": "เห็นว่าอะไรเชื่อมกับอะไร เสี่ยงตรงไหน และตรวจรับอย่างไร ก่อนระบบต้องใช้งานจริง",
+    "artifactCaption": "การสำรวจเริ่มจากจุดส่งต่องานระหว่างระบบ ทีม และการตรวจรับ",
     "colors": {
       "bg": "#e7e3d8",
       "ink": "#202724",
